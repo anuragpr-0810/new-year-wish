@@ -416,6 +416,12 @@
     }
   });
 
+// URL mein ?name=... ho to naam apne aap bhar jaye
+const params = new URLSearchParams(window.location.search);
+const nameFromUrl = params.get("name");
+if (nameFromUrl) {
+  nameInput.value = nameFromUrl.slice(0, 30);
+}
   pickWish();
 </script>
 </body>
