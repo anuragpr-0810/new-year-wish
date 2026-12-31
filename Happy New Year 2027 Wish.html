@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy New Year 2027 ✨</title>
+<meta name="claude:search" content="Premium animated New Year 2027 wish page with fireworks, a live countdown, personalised Hinglish wishes in several styles, and copy or share buttons. Dark, glassy, celebratory design.">
+<style>
+  :root {
+    --bg-1: #0b0f2a;
+    --bg-2: #03040c;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --gold: #fcd34d;
+    --pink: #f472b6;
+    --cyan: #67e8f9;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(ellipse at top, #1e1b4b 0%, var(--bg-1) 40%, var(--bg-2) 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  #fx {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 8px 40px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(252, 211, 77, 0.35);
+    background: rgba(252, 211, 77, 0.08);
+  }
+  h1 {
+    margin: 18px 0 8px;
+    font-size: clamp(2.2rem, 7vw, 3.8rem);
+    line-height: 1.1;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 1rem; }
+
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    padding: 24px;
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .unit {
+    padding: 16px 6px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--glass-border);
+  }
+  .unit b {
+    display: block;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-variant-numeric: tabular-nums;
+    color: var(--cyan);
+  }
+  .unit span { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .live-msg { font-size: 1.4rem; color: var(--gold); margin: 0 0 20px; }
+
+  label { display: block; text-align: left; font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+  input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    color: var(--text);
+    background: rgba(2, 6, 23, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.25); }
+
+  .styles {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    margin: 20px 0 0;
+  }
+  .chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .chip.active, .chip:hover {
+    background: linear-gradient(90deg, var(--pink), var(--violet));
+    border-color: transparent;
+  }
+
+  .card {
+    margin-top: 22px;
+    padding: 28px 22px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(167, 139, 250, 0.18), rgba(244, 114, 182, 0.12));
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    min-height: 150px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wish-text {
+    margin: 0;
+    font-size: clamp(1.1rem, 3.5vw, 1.35rem);
+    line-height: 1.6;
+    white-space: pre-line;
+    animation: rise 0.6s ease;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+  .btn {
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0b0f2a;
+    background: linear-gradient(90deg, var(--gold), #fde68a);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn.ghost {
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--glass-border);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(252, 211, 77, 0.25); }
+  .btn:focus-visible, .chip:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .toast {
+    margin-top: 14px;
+    min-height: 1.2em;
+    font-size: 0.9rem;
+    color: var(--cyan);
+  }
+
+  footer {
+    margin-top: 36px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  footer b { color: var(--gold); }
+
+  @media (max-width: 480px) {
+    .glass { padding: 18px; }
+    .countdown { gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wish-text { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <span class="badge">✨ Naya Saal · 2027</span>
+  <h1>Happy New Year!</h1>
+  <p class="sub">A fresh year, a fresh start, endless possibilities! 🚀</p>
+
+  <section class="glass" aria-labelledby="cd-title">
+    <h2 id="cd-title" class="sr" style="position:absolute;left:-9999px">Countdown</h2>
+    <div class="countdown" id="countdown" role="timer" aria-live="off">
+      <div class="unit"><b id="d">--</b><span>Din</span></div>
+      <div class="unit"><b id="h">--</b><span>Ghante</span></div>
+      <div class="unit"><b id="m">--</b><span>Minute</span></div>
+      <div class="unit"><b id="s">--</b><span>Second</span></div>
+    </div>
+    <p class="live-msg" id="liveMsg" hidden>🎆 Happy New Year 2027! 🎆</p>
+
+    <label for="name">Enter the name of your special person..!💌✨</label>
+    <input type="text" id="name" value="Anurag" maxlength="30" autocomplete="off" placeholder="Enter name here..." aria-label="Enter name for personalised wish">
+
+    <div class="styles" role="group" aria-label="Wish style">
+      <button class="chip active" data-style="warm">💛 Warm</button>
+      <button class="chip" data-style="dev">💻 Developer</button>
+      <button class="chip" data-style="fun">😄 Fun</button>
+      <button class="chip" data-style="shayari">🌙 Shayari</button>
+    </div>
+
+    <div class="card">
+      <p class="wish-text" id="wishText" aria-live="polite"></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="newBtn">🔄 Nayi wish</button>
+      <button class="btn ghost" id="copyBtn">📋 Copy karo</button>
+      <button class="btn ghost" id="shareBtn">📤 Share karo</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <footer>Made with 💜 by <b>Anurag Kumar</b> · Happy New Year 2027</footer>
+</main>
+
+<script>
+  /* ---------- 1. Countdown ---------- */
+  const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  const el = {
+    d: document.getElementById("d"),
+    h: document.getElementById("h"),
+    m: document.getElementById("m"),
+    s: document.getElementById("s"),
+    countdown: document.getElementById("countdown"),
+    liveMsg: document.getElementById("liveMsg")
+  };
+  const pad = n => String(n).padStart(2, "0");
+
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      el.countdown.hidden = true;
+      el.liveMsg.hidden = false;
+      return;
+    }
+    el.d.textContent = Math.floor(diff / 86400000);
+    el.h.textContent = pad(Math.floor(diff / 3600000) % 24);
+    el.m.textContent = pad(Math.floor(diff / 60000) % 60);
+    el.s.textContent = pad(Math.floor(diff / 1000) % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- 2. Fireworks (canvas) ---------- */
+  const canvas = document.getElementById("fx");
+  const ctx = canvas.getContext("2d");
+  const palette = ["#fcd34d", "#f472b6", "#67e8f9", "#a78bfa", "#34d399", "#fb7185"];
+  let particles = [];
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function burst(x, y) {
+    const color = palette[Math.floor(Math.random() * palette.length)];
+    const count = 46;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count;
+      const speed = 2 + Math.random() * 3.5;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.012,
+        color,
+        size: 1.5 + Math.random() * 1.5
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.life > 0);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.04; // gravity
+      p.vx *= 0.99;
+      p.life -= p.decay;
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Auto fireworks every ~1s, random spots in the upper half
+  setInterval(() => {
+    burst(
+      window.innerWidth * (0.15 + Math.random() * 0.7),
+      window.innerHeight * (0.1 + Math.random() * 0.45)
+    );
+  }, 1000);
+
+  // Click/tap anywhere to launch a burst
+  document.addEventListener("pointerdown", e => {
+    if (e.target.closest("input, button")) return;
+    burst(e.clientX, e.clientY);
+  });
+
+  /* ---------- 3. Personalised wishes ---------- */
+  const wishTemplates = {
+    warm: [
+      "{name}, naya saal aapki zindagi mein dher saari khushiyan, sukoon aur sachche doston ka saath laaye. ✨\n\nHappy New Year 2027! 💛",
+      "Is naye saal mein {name} ke sapne roshni ki tarah chamkein, aur har mushkil aasan ho. 🌅\n\nHappy New Year 2027! 🎉",
+      "2026 ki yaadon ke liye shukriya, 2027 ke liye dher saara pyaar aur health. 💖\n\n— {name} ki taraf se"
+    ],
+    dev: [
+      "> git commit -m \"2026 shipped. Bugs fixed (mostly). Naya saal, naye features.\"\n\nHappy New Year 2027, {name}! 🚀",
+      "{name}, naya saal = naya branch 🌱\nPurane bugs merge mat karna, naye features deploy karo.\n\nHappy New Year 2027! 🎊",
+      "console.log(\"2027 loading... 🎆\");\n// Happy New Year, {name}! Keep building. 💻"
+    ],
+    fun: [
+      "{name}, 2026 mein maine bahut saare bugs fix kiye... aur 2027 mein naye bugs bahut excited hain. 🐛😄\n\nHappy New Year!",
+      "{name}, Resolution: 2027 mein kam chai, zyada coding, aur 'kal se pakka' wali habit ko alvida. ☕😂\n\nHappy New Year 2027! 🎆",
+      "{name}, bhai, 2026 ko tum survive kar gaye — ab 2027 mein full-stack zindagi jeeni hai. 😎🔥\n\nHappy New Year!"
+    ],
+    shayari: [
+      "{name}, naya saal jab dastak de,\nKhwaabon ki roshni mein tum aage badho,\nHar raah tumhari mehfil ho jaaye,\nHappy New Year 2027! 🌙✨",
+      "Nayi subah, nayi umeedein,\n{name} ki duaon mein sirf khushiyan ho,\nHar kadam pe jeet tumhari,\nHappy New Year 2027! 🎆🌸"
+    ]
+  };
+
+  const nameInput = document.getElementById("name");
+  const wishText = document.getElementById("wishText");
+  let currentStyle = "warm";
+  let lastIndex = -1;
+
+  function currentName() {
+    return nameInput.value.trim() || "Dost";
+  }
+
+  function pickWish() {
+    const list = wishTemplates[currentStyle];
+    let idx;
+    do { idx = Math.floor(Math.random() * list.length); } while (list.length > 1 && idx === lastIndex);
+    lastIndex = idx;
+    wishText.textContent = list[idx].replaceAll("{name}", currentName());
+  }
+
+  document.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentStyle = btn.dataset.style;
+      lastIndex = -1;
+      pickWish();
+    });
+  });
+
+  document.getElementById("newBtn").addEventListener("click", pickWish);
+  nameInput.addEventListener("input", () => {
+    // refresh current wish with new name
+    const list = wishTemplates[currentStyle];
+    const template = list[Math.max(lastIndex, 0)];
+    wishText.textContent = template.replaceAll("{name}", currentName());
+  });
+
+  /* ---------- 4. Copy & Share ---------- */
+  const toast = document.getElementById("toast");
+  function say(msg) {
+    toast.textContent = msg;
+    clearTimeout(say.t);
+    say.t = setTimeout(() => (toast.textContent = ""), 2200);
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(wishText.textContent);
+      say("Wish copy ho gayi! ✅");
+    } catch {
+      say("Copy nahi ho paya, text select karke copy kar lo.");
+    }
+  });
+
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    const data = { title: "Happy New Year 2027", text: wishText.textContent };
+    if (navigator.share) {
+      try { await navigator.share(data); return; } catch { /* user cancelled */ }
+    }
+    try {
+      await navigator.clipboard.writeText(wishText.textContent);
+      say("Share nahi ho sakta, isliye wish copy kar di! 📋");
+    } catch {
+      say("Share available nahi hai.");
+    }
+  });
+
+  pickWish();
+</script>
+</body>
+</html>
